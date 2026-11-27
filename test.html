@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="صفحه آزمایشی Persian Study Mode">
+    <title>Persian Study Mode Test</title>
+
+    <!-- Highlight.js theme -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css"
+    >
+
+    <!-- Highlight.js line numbers stylesheet -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlightjs-line-numbers.js/2.9.0/styles/line-numbers.min.css"
+    >
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            direction: rtl;
+            text-align: right;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 18px;
+            line-height: 2;
+            margin: 0;
+            padding: 24px;
+            background: #f5f7fa;
+            color: #222;
+        }
+
+        main {
+            width: 100%;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 24px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        h1, h2, p {
+            direction: rtl;
+            text-align: right;
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 1.7rem;
+        }
+
+        code {
+            font-family: Consolas, "Courier New", monospace;
+        }
+
+        /* Keep code blocks LTR even inside the RTL page. */
+        pre,
+        pre code,
+        .hljs,
+        .hljs-ln,
+        .hljs-ln-numbers,
+        .hljs-ln-code {
+            direction: ltr !important;
+            text-align: left !important;
+        }
+
+        .code-container {
+            position: relative;
+            direction: ltr;
+            margin: 16px 0 24px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #0d1117;
+        }
+
+        /* Header showing the programming language name. */
+        .code-header {
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 6px 12px;
+            direction: ltr;
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .language-label {
+            color: #c9d1d9;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .copy-button {
+            border: 1px solid #484f58;
+            border-radius: 6px;
+            padding: 4px 10px;
+            background: #21262d;
+            color: #f0f6fc;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .copy-button:hover {
+            background: #30363d;
+        }
+
+        .copy-button:focus-visible {
+            outline: 2px solid #58a6ff;
+            outline-offset: 2px;
+        }
+
+        pre {
+            position: relative;
+            overflow-x: auto;
+            margin: 0;
+            padding: 16px;
+            border-radius: 0 0 8px 8px;
+            background: #0d1117;
+            line-height: 1.6;
+            tab-size: 4;
+            white-space: pre;
+        }
+
+        pre code {
+            display: block;
+            direction: ltr !important;
+            text-align: left !important;
+            unicode-bidi: isolate;
+            white-space: pre;
+            overflow-wrap: normal;
+            word-break: normal;
+            padding: 0;
+            background: transparent;
+        }
+
+        /* Line-number layout */
+        .hljs-ln {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .hljs-ln td {
+            padding: 0;
+            vertical-align: top;
+        }
+
+        .hljs-ln-numbers {
+            user-select: none;
+            text-align: right !important;
+            color: #7d8590;
+            border-right: 1px solid #30363d;
+            padding-right: 12px !important;
+            padding-left: 12px !important;
+            min-width: 42px;
+        }
+
+        .hljs-ln-code {
+            padding-left: 12px !important;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+                font-size: 16px;
+            }
+
+            main {
+                margin: 12px auto;
+                padding: 16px;
+            }
+
+            h1 {
+                font-size: 1.4rem;
+            }
+
+            pre {
+                padding: 14px 12px;
+                font-size: 13px;
+            }
+
+            .code-header {
+                min-height: 40px;
+            }
+        }
+    </style>
+
+    <!-- Load Highlight.js first -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+
+    <!-- Load Python language support -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/python.min.js"></script>
+
+    <!-- Load Bash language support -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
+
+    <!-- Additional language support -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/typescript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/c.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/php.min.js"></script>
+
+    <!-- Load line numbers plugin after Highlight.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlightjs-line-numbers.js/2.9.0/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>آموزش برنامه‌نویسی Python</h1>
+
+        <p>
+            برای نصب یک کتابخانه در پایتون می‌توانیم از دستور زیر استفاده کنیم:
+        </p>
+
+        <div class="code-container">
+            <div class="code-header">
+                <span class="language-label" aria-label="زبان کد"></span>
+            </div>
+            <pre dir="ltr"><code class="language-bash">pip install requests</code></pre>
+        </div>
+
+        <h2>حلقه for در پایتون</h2>
+
+        <p>
+            با استفاده از حلقه
+            <code dir="ltr">for</code>
+            می‌توانیم یک دستور را چندین بار اجرا کنیم. برای مثال، کد زیر اعداد صفر تا ۹ را چاپ می‌کند:
+        </p>
+
+        <div class="code-container">
+            <div class="code-header">
+                <span class="language-label" aria-label="زبان کد"></span>
+                <button class="copy-button" type="button"
+                    aria-label="کپی کد پایتون"
+                    data-copy-target="python-example">
+                    Copy Code
+                </button>
+            </div>
+
+            <pre dir="ltr"><code id="python-example" class="language-python">for i in range(10):
+    print(i)</code></pre>
+        </div>
+    </main>
+
+    
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // Store original code before any highlighting or line numbering.
+        const originalCodeByElement = new WeakMap();
+
+        document.querySelectorAll("pre code").forEach(function (block) {
+            originalCodeByElement.set(block, block.textContent);
+        });
+
+        // Language names.
+        const languageNames = {
+            python: "Python",
+            py: "Python",
+            bash: "Bash",
+            sh: "Shell",
+            shell: "Shell",
+            javascript: "JavaScript",
+            js: "JavaScript",
+            typescript: "TypeScript",
+            ts: "TypeScript",
+            html: "HTML",
+            css: "CSS",
+            json: "JSON",
+            sql: "SQL",
+            java: "Java",
+            c: "C",
+            cpp: "C++",
+            csharp: "C#",
+            php: "PHP",
+            ruby: "Ruby",
+            go: "Go",
+            rust: "Rust"
+        };
+
+        // Detect and display programming language names.
+        document.querySelectorAll(".code-container").forEach(function (container) {
+            const codeBlock = container.querySelector("pre code");
+            const languageLabel = container.querySelector(".language-label");
+
+            if (!codeBlock || !languageLabel) return;
+
+            const languageClass = Array.from(codeBlock.classList).find(function (className) {
+                return className.startsWith("language-");
+            });
+
+            if (!languageClass) {
+                languageLabel.textContent = "Code";
+                return;
+            }
+
+            const language = languageClass.replace("language-", "").toLowerCase();
+
+            languageLabel.textContent = languageNames[language]
+                || language.charAt(0).toUpperCase() + language.slice(1);
+        });
+
+        // Highlight code blocks.
+        document.querySelectorAll("pre code").forEach(function (block) {
+            hljs.highlightElement(block);
+        });
+
+        // Add line numbers only to Python blocks.
+        document.querySelectorAll("pre code.language-python").forEach(function (block) {
+            hljs.lineNumbersBlock(block);
+        });
+
+        // Copy original code without formatting changes.
+        document.querySelectorAll(".copy-button").forEach(function (button) {
+
+            button.addEventListener("click", async function () {
+
+                const targetId = button.getAttribute("data-copy-target");
+                const codeElement = document.getElementById(targetId);
+
+                if (!codeElement) return;
+
+                const codeText = originalCodeByElement.has(codeElement)
+                    ? originalCodeByElement.get(codeElement)
+                    : codeElement.textContent;
+
+                const originalText = button.textContent;
+
+                try {
+                    await navigator.clipboard.writeText(codeText);
+                    button.textContent = "Copied!";
+                } catch (error) {
+
+                    // Fallback for browsers without Clipboard API.
+                    const textArea = document.createElement("textarea");
+
+                    textArea.value = codeText;
+                    textArea.setAttribute("readonly", "");
+                    textArea.style.position = "fixed";
+                    textArea.style.opacity = "0";
+
+                    document.body.appendChild(textArea);
+                    textArea.select();
+
+                    try {
+                        const copied = document.execCommand("copy");
+                        button.textContent = copied ? "Copied!" : "Copy failed";
+                    } catch (fallbackError) {
+                        button.textContent = "Copy failed";
+                    }
+
+                    textArea.remove();
+                }
+
+                window.setTimeout(function () {
+                    button.textContent = originalText;
+                }, 1800);
+
+            });
+        });
+
+    });
+</script>
+
+
+    <!-- WordPress plugin / project integration should be loaded here,
+         after the page libraries and initialization code, if required. -->
+</body>
+</html>

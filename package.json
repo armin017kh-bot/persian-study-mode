@@ -1,0 +1,33 @@
+{
+  "name": "persian-study-mode",
+  "version": "1.0.0",
+  "description": "> Transform English programming websites into a Persian-friendly reading experience without breaking code blocks.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:extension": "vite build -c vite.extension.config.js",
+    "preview": "vite preview",
+    "test": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/armin017kh-bot/persian-study-mode.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/armin017kh-bot/persian-study-mode/issues"
+  },
+  "homepage": "https://github.com/armin017kh-bot/persian-study-mode#readme",
+  "devDependencies": {
+    "jsdom": "^30.0.1",
+    "vite": "^8.1.5",
+    "vitest": "^4.1.10"
+  }
+}

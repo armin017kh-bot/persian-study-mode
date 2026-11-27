@@ -1,0 +1,26 @@
+{
+    "manifest_version": 3,
+    "name": "Persian Study Mode",
+    "version": "1.0.0",
+    "description": "Transform English programming websites into a Persian-friendly reading experience without breaking code blocks.",
+
+    "permissions": [
+        "storage"
+    ],
+
+    "host_permissions": [
+        "<all_urls>"
+    ],
+
+    "background": {
+        "service_worker": "background.js"
+    },
+
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["content.js"],
+            "run_at": "document_idle"
+        }
+    ]
+}
